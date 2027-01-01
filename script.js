@@ -52,10 +52,17 @@ onSnapshot(doc(db, "profile", "main"), snap => {
   $("pName").textContent = p.name || "Profile not added yet";
   $("pAbout").textContent = p.about || "";
   $("pContact").textContent = p.contact || "";
-  $("fName").value = p.name || "";
-  $("fAbout").value = p.about || "";
-  $("fContact").value = p.contact || "";
+  $("fName").defaultValue = p.name || "";
+  $("fAbout").defaultValue = p.about || "";
+  $("fContact").defaultValue = p.contact || "";
 }, showError);
+
+function showEdit(open) {
+  $("profileForm").hidden = !open;
+  $("editProfile").hidden = open || !isOwner;
+}
+$("editProfile").addEventListener("click", () => showEdit(true));
+$("cancelEdit").addEventListener("click", () => { $("profileForm").reset(); showEdit(false); });
 
 onAuthStateChanged(auth, user => {
   isOwner = user?.uid === OWNER;
@@ -63,6 +70,7 @@ onAuthStateChanged(auth, user => {
   $("openLogin").hidden = isOwner;
   if (isOwner) $("loginBox").close();
   if (stopLoans) { stopLoans(); stopLoans = null; }
+  showEdit(false);
   members = {};
   if (isOwner) {
     stopLoans = onSnapshot(collection(db, "loans"), snap => {
@@ -93,7 +101,7 @@ $("profileForm").addEventListener("submit", e => {
     name: $("fName").value.trim(),
     about: $("fAbout").value.trim(),
     contact: $("fContact").value.trim()
-  }));
+  }).then(() => showEdit(false)));
 });
 
 $("addForm").addEventListener("submit", e => {
