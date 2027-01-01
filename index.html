@@ -7,21 +7,52 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>Smart Library Management System</h1><p id="stats"></p></header>
+<header>
+  <h1>Smart Library Management System</h1>
+  <p id="stats">Loading...</p>
+</header>
 <main>
-  <form id="addForm">
-    <input id="title" placeholder="Book title" required>
-    <input id="author" placeholder="Author" required>
-    <button>Add book</button>
-  </form>
-  <input id="search" type="search" placeholder="Search by title, author or member">
-  <div class="scroll">
-    <table>
-      <thead><tr><th>Title</th><th>Author</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody id="list"></tbody>
-    </table>
-  </div>
+  <p id="msg" role="alert"></p>
+
+  <section>
+    <h2>Profile</h2>
+    <h3 id="pName"></h3>
+    <p id="pAbout"></p>
+    <p id="pContact"></p>
+    <form id="profileForm" class="owner" hidden>
+      <input id="fName" placeholder="Name" required>
+      <input id="fAbout" placeholder="About">
+      <input id="fContact" placeholder="Contact (everyone can see this)">
+      <button>Save profile</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Books</h2>
+    <form id="addForm" class="owner" hidden>
+      <input id="title" placeholder="Book title" required>
+      <input id="author" placeholder="Author" required>
+      <button>Add book</button>
+    </form>
+    <input id="search" type="search" placeholder="Search by title or author">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Title</th><th>Author</th><th>Status</th><th class="owner" hidden>Actions</th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <form id="loginForm">
+      <h2>Owner login</h2>
+      <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button>Log in</button>
+    </form>
+    <button id="logout" class="owner" hidden>Log out</button>
+  </section>
 </main>
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
