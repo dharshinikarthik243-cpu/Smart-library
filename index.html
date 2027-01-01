@@ -10,6 +10,8 @@
 <header>
   <h1>Smart Library Management System</h1>
   <p id="stats">Loading...</p>
+  <button id="openLogin">Log in</button>
+  <button id="logout" class="owner" hidden>Log out</button>
 </header>
 <main>
   <p id="msg" role="alert"></p>
@@ -43,16 +45,17 @@
     </div>
   </section>
 
-  <section>
-    <form id="loginForm">
-      <h2>Owner login</h2>
-      <input id="email" type="email" placeholder="Email" autocomplete="username" required>
-      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
-      <button>Log in</button>
-    </form>
-    <button id="logout" class="owner" hidden>Log out</button>
-  </section>
 </main>
+<dialog id="loginBox">
+  <form id="loginForm">
+    <h2>Owner login</h2>
+    <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <p id="loginMsg" role="alert"></p>
+    <button>Log in</button>
+    <button type="button" id="closeLogin">Cancel</button>
+  </form>
+</dialog>
 <script type="module" src="script.js"></script>
 </body>
 </html>

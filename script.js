@@ -60,7 +60,8 @@ onSnapshot(doc(db, "profile", "main"), snap => {
 onAuthStateChanged(auth, user => {
   isOwner = user?.uid === OWNER;
   document.querySelectorAll(".owner").forEach(el => el.hidden = !isOwner);
-  $("loginForm").hidden = isOwner;
+  $("openLogin").hidden = isOwner;
+  if (isOwner) $("loginBox").close();
   if (stopLoans) { stopLoans(); stopLoans = null; }
   members = {};
   if (isOwner) {
@@ -72,10 +73,17 @@ onAuthStateChanged(auth, user => {
   render();
 });
 
+$("openLogin").addEventListener("click", () => { $("loginMsg").textContent = ""; $("loginBox").showModal(); });
+$("closeLogin").addEventListener("click", () => $("loginBox").close());
 $("loginForm").addEventListener("submit", e => {
   e.preventDefault();
-  run(signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value)
-    .then(() => e.target.reset()));
+  $("loginMsg").textContent = "";
+  signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value)
+    .then(() => e.target.reset())
+    .catch(err => {
+      $("loginMsg").textContent = err.code === "auth/invalid-credential"
+        ? "Wrong email or password." : "Could not log in: " + err.code;
+    });
 });
 $("logout").addEventListener("click", () => run(signOut(auth)));
 
